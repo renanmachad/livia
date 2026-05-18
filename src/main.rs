@@ -23,9 +23,11 @@ fn main() {
 
     let selected_language = &args[2];
     let main_file = &args[1];
+    // will be used to parse both language from writed files and for logging
     let _language = match parse_language(selected_language) {
         Ok(lang) => lang,
         Err(msg) => {
+            // TODO: Use warning logging just, if not provided correctly use en-US
             eprintln!("{msg}");
             return;
         }
@@ -34,6 +36,7 @@ fn main() {
     validate_file_name(main_file);
 
     let content = fs::read_to_string(main_file).unwrap_or_else(|err| {
+        // TODO: Use logging too
         eprintln!("Erro ao ler arquivo: {err}");
         kill_program();
         // content expepct always string but the program will be killed before reach this piece of code.
