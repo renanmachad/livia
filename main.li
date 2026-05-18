@@ -1,0 +1,9 @@
+
+var name = "Renan"
+ 
+println "hello world from livia language"
+
+
+function startServer() 
+    server.context("/")
+end 
