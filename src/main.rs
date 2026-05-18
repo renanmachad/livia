@@ -12,8 +12,9 @@ static FILE_EXTENSION: &str = ".li";
 
 fn main() {
     let args: Vec<String> = env::args().collect();
-    if args.len() < 2 {
+    if args.len() < 3 {
         eprintln!(
+            // TODO: Implement multi-language loggin at the future using provided language target by user
             "Número de argumentos mínimos incorreto tamanho atual {}",
             args.len()
         );
@@ -22,7 +23,7 @@ fn main() {
 
     let selected_language = &args[2];
     let main_file = &args[1];
-    let language = match parse_language(selected_language) {
+    let _language = match parse_language(selected_language) {
         Ok(lang) => lang,
         Err(msg) => {
             eprintln!("{msg}");
@@ -40,8 +41,9 @@ fn main() {
     });
 
     let scanner = Scanner::new(content);
+    let tokens = scanner.scan_tokens();
 
-    dbg!(main_file);
+    dbg!(tokens);
 
     // TODO: Read the specified file
 }
